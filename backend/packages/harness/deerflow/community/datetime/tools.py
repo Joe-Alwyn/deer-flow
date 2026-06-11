@@ -8,7 +8,7 @@ rendering, optionally converted to a requested IANA time zone (default: UTC).
 
 import json
 import logging
-from datetime import datetime
+from datetime import UTC, datetime
 from datetime import timezone as _tz
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -30,7 +30,7 @@ def get_current_time_tool(
         timezone: IANA time zone name (e.g. "UTC", "Asia/Shanghai", "America/New_York"). Defaults to "UTC".
     """
     if timezone.upper() == "UTC":
-        tz: _tz | ZoneInfo = _tz.utc
+        tz: _tz | ZoneInfo = UTC
     else:
         try:
             tz = ZoneInfo(timezone)
@@ -38,8 +38,7 @@ def get_current_time_tool(
             logger.warning("get_current_time: unknown time zone %r", timezone)
             return json.dumps(
                 {
-                    "error": f"Unknown time zone: {timezone!r}. "
-                    "Use an IANA name such as 'UTC', 'Asia/Shanghai', or 'America/New_York'.",
+                    "error": f"Unknown time zone: {timezone!r}. Use an IANA name such as 'UTC', 'Asia/Shanghai', or 'America/New_York'.",
                 },
                 ensure_ascii=False,
             )

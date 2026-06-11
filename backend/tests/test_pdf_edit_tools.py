@@ -140,9 +140,7 @@ def test_pdf_select_pages_subset_and_reorder(sandbox):
     runtime, virtual, host = sandbox
     _make_text_pdf(host("src.pdf"), pages=5)
 
-    subset = json.loads(
-        pdf.pdf_select_pages_tool.func(runtime=runtime, file_path=virtual("src.pdf"), pages="1,3-4", output_path=virtual("sub.pdf"))
-    )
+    subset = json.loads(pdf.pdf_select_pages_tool.func(runtime=runtime, file_path=virtual("src.pdf"), pages="1,3-4", output_path=virtual("sub.pdf")))
     assert subset["pages"] == 3
     assert subset["selected"] == [1, 3, 4]
 
@@ -155,9 +153,7 @@ def test_pdf_select_pages_out_of_range_errors(sandbox):
     runtime, virtual, host = sandbox
     _make_text_pdf(host("src.pdf"), pages=3)
 
-    result = json.loads(
-        pdf.pdf_select_pages_tool.func(runtime=runtime, file_path=virtual("src.pdf"), pages="1,9", output_path=virtual("x.pdf"))
-    )
+    result = json.loads(pdf.pdf_select_pages_tool.func(runtime=runtime, file_path=virtual("src.pdf"), pages="1,9", output_path=virtual("x.pdf")))
     assert "error" in result
     assert "9" in result["error"]
     assert not host("x.pdf").exists()
@@ -167,15 +163,11 @@ def test_pdf_rotate_and_invalid_degrees(sandbox):
     runtime, virtual, host = sandbox
     _make_text_pdf(host("src.pdf"), pages=2)
 
-    ok = json.loads(
-        pdf.pdf_rotate_tool.func(runtime=runtime, file_path=virtual("src.pdf"), pages="2", degrees=90, output_path=virtual("rot.pdf"))
-    )
+    ok = json.loads(pdf.pdf_rotate_tool.func(runtime=runtime, file_path=virtual("src.pdf"), pages="2", degrees=90, output_path=virtual("rot.pdf")))
     assert ok["rotated_pages"] == [2]
     assert fitz.open(str(host("rot.pdf")))[1].rotation == 90
 
-    bad = json.loads(
-        pdf.pdf_rotate_tool.func(runtime=runtime, file_path=virtual("src.pdf"), pages="1", degrees=45, output_path=virtual("bad.pdf"))
-    )
+    bad = json.loads(pdf.pdf_rotate_tool.func(runtime=runtime, file_path=virtual("src.pdf"), pages="1", degrees=45, output_path=virtual("bad.pdf")))
     assert "error" in bad
     assert "90" in bad["error"]
 
@@ -187,9 +179,7 @@ def test_pdf_watermark_on_every_page(sandbox):
     runtime, virtual, host = sandbox
     _make_text_pdf(host("src.pdf"), pages=3)
 
-    result = json.loads(
-        pdf.pdf_watermark_tool.func(runtime=runtime, file_path=virtual("src.pdf"), text="DRAFT", output_path=virtual("wm.pdf"))
-    )
+    result = json.loads(pdf.pdf_watermark_tool.func(runtime=runtime, file_path=virtual("src.pdf"), text="DRAFT", output_path=virtual("wm.pdf")))
     assert result["status"] == "ok"
     doc = fitz.open(str(host("wm.pdf")))
     assert all("DRAFT" in page.get_text() for page in doc)
@@ -199,9 +189,7 @@ def test_pdf_redact_removes_text_and_counts(sandbox):
     runtime, virtual, host = sandbox
     _make_text_pdf(host("src.pdf"), pages=3)
 
-    result = json.loads(
-        pdf.pdf_redact_tool.func(runtime=runtime, file_path=virtual("src.pdf"), search="555-1234", output_path=virtual("rd.pdf"))
-    )
+    result = json.loads(pdf.pdf_redact_tool.func(runtime=runtime, file_path=virtual("src.pdf"), search="555-1234", output_path=virtual("rd.pdf")))
     assert result["matches_removed"] == 3
     assert "555-1234" not in _text_of(host("rd.pdf"))
 
@@ -210,9 +198,7 @@ def test_pdf_redact_zero_matches(sandbox):
     runtime, virtual, host = sandbox
     _make_text_pdf(host("src.pdf"), pages=1)
 
-    result = json.loads(
-        pdf.pdf_redact_tool.func(runtime=runtime, file_path=virtual("src.pdf"), search="not-present-xyz", output_path=virtual("rd0.pdf"))
-    )
+    result = json.loads(pdf.pdf_redact_tool.func(runtime=runtime, file_path=virtual("src.pdf"), search="not-present-xyz", output_path=virtual("rd0.pdf")))
     assert result["matches_removed"] == 0
     assert host("rd0.pdf").exists()
 
