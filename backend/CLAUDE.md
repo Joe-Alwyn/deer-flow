@@ -333,6 +333,7 @@ Proxied through nginx: `/api/langgraph/*` → Gateway LangGraph-compatible runti
 - `jina_ai/` - Web fetch via Jina reader API with readability extraction
 - `firecrawl/` - Web scraping via Firecrawl API
 - `pdf/` - Composable PDF edit tools (`pdf` tool group): `pdf_info`, `pdf_extract_text`, `pdf_merge`, `pdf_select_pages`, `pdf_rotate`, `pdf_watermark`, `pdf_redact`, `pdf_fill_form`. Built on `pypdf` (structure) + `pymupdf` (content); read from / write to `/mnt/user-data` paths and return JSON status. The agent composes them from a user's prompt.
+- `convert_to_pdf/` - Document → PDF tool (`convert_to_pdf`, in the `pdf` tool group). Routes by extension: `.md`/`.markdown` render via `markdown` + **WeasyPrint** with a built-in CSS theme (A4, page numbers, styled tables/blockquotes/code) and CJK fonts (optional `title` / `custom_css` overrides); `.docx`/`.xlsx`/`.pptx` and other office formats convert via **LibreOffice headless** (`soffice --headless --convert-to pdf`, isolated per-call profile dir). Reads from / writes to `/mnt/user-data` paths, defaults output to same-name `.pdf`, returns JSON status. Requires Docker system deps: WeasyPrint native libs (pango/cairo/gdk-pixbuf), `fonts-noto-cjk`, and LibreOffice (see `backend/Dockerfile`).
 
 **ACP agent tools**:
 - `invoke_acp_agent` - Invokes external ACP-compatible agents from `config.yaml`
