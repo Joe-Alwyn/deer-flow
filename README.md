@@ -659,6 +659,8 @@ This is the difference between a chatbot with tool access and an agent with an a
 └── outputs/          ← final deliverables
 ```
 
+It can also turn deliverables into polished PDFs: the built-in `convert_to_pdf` tool renders Markdown (via WeasyPrint, with a styled theme and CJK fonts) and converts Word/Excel/PowerPoint and other office formats (via LibreOffice) to PDF.
+
 ### Context Engineering
 
 **Isolated Sub-Agent Context**: Each sub-agent runs in its own isolated context. This means that the sub-agent will not be able to see the context of the main agent or other sub-agents. This is important to ensure that the sub-agent is able to focus on the task at hand and not be distracted by the context of the main agent or other sub-agents.
